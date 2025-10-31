@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block head %}
+  <title>Halaman Register</title>
+{% endblock %}
+
+{% block body %}
+<div class="mt-5"></div>
+<div class="row justify-content-center">
+  <div class="col-5">
+    <div class="card shadow">
+      <div class="card-header bg-success text-white text-center">
+        <h3>Form Registrasi</h3>
+      </div>
+      <div class="card-body">
+
+        <!-- Pesan error/sukses -->
+        {% if msg %}
+          <div class="alert alert-info text-center">{{ msg }}</div>
+        {% endif %}
+
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="inpUser" class="form-control" placeholder="Masukkan username" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="inpEmail" class="form-control" placeholder="Masukkan email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="inpPass" class="form-control" placeholder="Masukkan password" required>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success mt-3">Daftar</button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3">
+          <small>Sudah punya akun? <a href="/">Login di sini</a></small>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

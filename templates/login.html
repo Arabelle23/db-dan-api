@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block head %}
+  <title>Halaman Login</title>
+{% endblock %}
+
+{% block body %}
+<div class="mt-5"></div>
+<div class="row justify-content-center">
+  <div class="col-4">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white text-center">
+        <h3>Halaman Login</h3>
+      </div>
+      <div class="card-body">
+        
+        <!-- Pesan error (jika ada) -->
+        {% if msg %}
+          <div class="alert alert-danger text-center">{{ msg }}</div>
+        {% endif %}
+
+        <!-- Form Login -->
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <input name="inpEmail" type="email" class="form-control" placeholder="Masukkan email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input name="inpPass" type="password" class="form-control" placeholder="Masukkan password" required>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary mt-3">Login</button>
+          </div>
+        </form>
+
+        <!-- 🔹 Tambahkan link Register di sini -->
+        <div class="text-center mt-3">
+          <small>Belum punya akun? <a href="/register">Daftar di sini</a></small>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
